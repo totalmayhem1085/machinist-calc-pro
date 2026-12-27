@@ -1,0 +1,20 @@
+{
+  "id": "./",
+  "name": "Machinist Calc Pro",
+  "short_name": "MCP Calc",
+  "description": "Thread grinding calculator for 3-wire MOW, metric inch conversion, mold shrink in/in, Ex-Cell-O 35 gears, and speeds and feeds.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f4f1ea",
+  "theme_color": "#1b3a4b",
+  "lang": "en",
+  "categories": ["utilities", "productivity"],
+  "icons": [
+    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "./pwa-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./pwa-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./pwa-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
