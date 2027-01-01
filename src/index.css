@@ -11,7 +11,7 @@
 
 * { box-sizing: border-box; }
 html, body, #root { margin: 0; min-height: 100%; max-width: 100%; overflow-x: hidden; }
-button, input, select { font: inherit; min-height: 44px; }
+button, input, select, textarea { font: inherit; min-height: 44px; }
 button, .primary, .ghost { cursor: pointer; }
 h1, h2, h3 { margin: 0 0 8px; letter-spacing: -0.02em; }
 h1 { font-size: 1.45rem; }
@@ -36,7 +36,8 @@ h1 { font-size: 1.45rem; }
 .grid-2, .readouts, .compare { display: grid; gap: 10px; }
 .grid-2, .readouts { grid-template-columns: 1fr; }
 label { display: grid; gap: 4px; font-weight: 650; font-size: 0.92rem; }
-input, select { width: 100%; border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; background: #fff; }
+input, select, textarea { width: 100%; border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; background: #fff; }
+textarea { min-height: 96px; resize: vertical; }
 .check { display: flex; align-items: center; gap: 8px; font-weight: 650; min-height: 44px; }
 .check input { width: 22px; min-height: 22px; }
 .readout { background: #f7f4ec; border-radius: 8px; padding: 8px 10px; }
@@ -111,6 +112,27 @@ th, td { border-bottom: 1px solid var(--line); text-align: left; padding: 6px 4p
 .dos-shell input, .dos-shell button, .dos-shell table { background: #031403; color: #39ff14; border-color: #1f7a1f; }
 .dos-banner { white-space: pre-wrap; }
 .file input { display: none; }
+.app-footer {
+  width: min(1180px, calc(100% - 20px));
+  margin: 8px auto 12px;
+  padding: 10px 12px;
+  color: #3d4c54;
+  font-size: 0.86rem;
+}
+.footer-feedback {
+  border: 0;
+  background: transparent;
+  color: var(--navy);
+  padding: 4px 0;
+  min-height: 44px;
+  text-decoration: underline;
+  font-weight: 650;
+}
+.feedback-email { display: grid; gap: 6px; margin-top: 10px; }
+.feedback-email-line, .feedback-email-plain { margin: 0; }
+.feedback-email-address { user-select: all; font-weight: 650; overflow-wrap: anywhere; }
+.feedback-form { display: grid; gap: 10px; margin: 10px 0; }
+.modal-card h2 + .note, .modal-card .primary + .feedback-email { margin-top: 8px; }
 
 @media (max-width: 767px) {
   .topbar-compact { align-items: center; padding: 6px 8px; gap: 6px; }
@@ -121,9 +143,10 @@ th, td { border-bottom: 1px solid var(--line); text-align: left; padding: 6px 4p
   .topbar-compact .install-app button { font-size: 0.82rem; }
   .quick-chips { flex-wrap: nowrap; overflow-x: auto; }
   .app { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
-  .topbar, .panel { margin: 6px auto; }
+  .topbar, .panel, .app-footer { margin: 6px auto; }
+  .top-actions .ghost { font-size: 0.82rem; }
   .modal { padding: 12px 12px calc(76px + env(safe-area-inset-bottom)); align-items: start; }
-  .modal-card { max-height: calc(100dvh - 96px - env(safe-area-inset-bottom)); }
+  .modal-card { max-height: calc(100dvh - 96px - env(safe-area-inset-bottom)); padding-bottom: 20px; }
 }
 
 @media (min-width: 768px) {
