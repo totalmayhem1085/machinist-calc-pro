@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { DosPanel } from './components/DosPanel'
+import { FeedbackEmailNote, FeedbackForm } from './components/FeedbackForm'
 import { InstallAppButton } from './components/InstallAppButton'
 import { ProfileDiagram } from './components/ProfileDiagram'
 import { QuickLookupPanel, type QuickOpenSpec } from './components/QuickLookupPanel'
@@ -54,6 +55,7 @@ import {
   type SavedJob,
   type ShopBrand,
 } from './storage'
+import { APP_VERSION } from './feedback/feedback'
 
 type Tab = 'quick' | 'thread' | 'speeds' | 'gears' | 'dos' | 'jobs'
 
@@ -131,6 +133,7 @@ export default function App() {
   const [license, setLicense] = useState<LicenseState>(() => loadLicenseState())
   const [proOpen, setProOpen] = useState(false)
   const [settingsOpen, setSettingsOpen] = useState(false)
+  const [feedbackOpen, setFeedbackOpen] = useState(false)
   const [brand, setBrand] = useState<ShopBrand>(() => loadBrand())
   const [jobs, setJobs] = useState<SavedJob[]>(() => loadJobs())
   const [jobQuery, setJobQuery] = useState('')
@@ -418,6 +421,9 @@ export default function App() {
           <InstallAppButton />
           <button type="button" className="ghost" onClick={() => setSettingsOpen(true)}>
             Settings
+          </button>
+          <button type="button" className="ghost" onClick={() => setFeedbackOpen(true)}>
+            Send Feedback
           </button>
           <button type="button" className="primary" onClick={() => setProOpen(true)}>
             {pro ? (
@@ -1000,6 +1006,22 @@ export default function App() {
       {settingsOpen ? (
         <div className="modal" role="dialog" aria-label="Settings">
           <div className="modal-card">
+            <h2>About</h2>
+            <p className="note">
+              {PRODUCT_NAME} {APP_VERSION} · {pro ? 'Pro' : 'Free'} tier · Tenths Matter / Aria Digital
+            </p>
+            <p className="note">Send a bug report, feature idea, or other note. Feedback is available on Free and Pro.</p>
+            <button
+              type="button"
+              className="primary"
+              onClick={() => {
+                setSettingsOpen(false)
+                setFeedbackOpen(true)
+              }}
+            >
+              Send Feedback
+            </button>
+            <FeedbackEmailNote />
             <h2>Shop Sheet Branding</h2>
             {pro ? (
               <>
@@ -1065,6 +1087,15 @@ export default function App() {
           </div>
         </div>
       ) : null}
+
+      {feedbackOpen ? <FeedbackForm tier={pro ? 'Pro' : 'Free'} onClose={() => setFeedbackOpen(false)} /> : null}
+
+      <footer className="app-footer no-print">
+        <button type="button" className="footer-feedback" onClick={() => setFeedbackOpen(true)}>
+          Send Feedback
+        </button>
+        <FeedbackEmailNote />
+      </footer>
 
       <nav className="bottom-nav no-print" aria-label="Mobile">
         {(

@@ -1,4 +1,4 @@
-const CACHE = 'machinist-calc-pro-v3'
+const CACHE = 'machinist-calc-pro-v4'
 const PRECACHE = [
   './',
   './index.html',
